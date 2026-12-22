@@ -1,0 +1,10 @@
+unique_name: Avg Days To Decision
+object_type: metric
+label: Avg Days To Decision
+description: "Average days from quote issued to customer decision."
+calculation_method: average
+format: "#,##0.0"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: DAYS_TO_DECISION

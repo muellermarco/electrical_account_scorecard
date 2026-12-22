@@ -1,0 +1,9 @@
+unique_name: Win Rate YoY Change
+object_type: metric_calc
+label: Win Rate YoY Change
+description: "Year-over-year change in win rate, in percentage points. This is where competitive price erosion shows up."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Win Rate Prior Year]) THEN NULL
+  ELSE ([Measures].[Win Rate] - [Measures].[Win Rate Prior Year]) END
+format: "percent"
+folder: Commercial

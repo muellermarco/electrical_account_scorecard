@@ -1,0 +1,10 @@
+unique_name: Shipped Quantity
+object_type: metric
+label: Shipped Quantity
+description: "Units shipped. The denominator for defect PPM."
+calculation_method: sum
+format: "#,##0"
+folder: Delivery
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: SHIPPED_QUANTITY

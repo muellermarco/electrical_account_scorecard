@@ -1,0 +1,15 @@
+unique_name: Commercial Score
+object_type: metric_calc
+label: Commercial Score
+description: "Commercial axis of the customer scorecard, 0-100. Banded from quote-to-order win rate: 45%+ scores 100, 38%+ scores 85, 32%+ scores 70, 25%+ scores 50, below that 25."
+expression: |-
+  CASE
+  WHEN ISEMPTY([Measures].[Win Rate]) THEN NULL
+  WHEN [Measures].[Win Rate] >= 0.45 THEN 100
+  WHEN [Measures].[Win Rate] >= 0.38 THEN 85
+  WHEN [Measures].[Win Rate] >= 0.32 THEN 70
+  WHEN [Measures].[Win Rate] >= 0.25 THEN 50
+  ELSE 25
+  END
+format: "#,##0"
+folder: Scorecard

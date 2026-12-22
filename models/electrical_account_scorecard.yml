@@ -1,0 +1,357 @@
+unique_name: electrical_account_scorecard
+object_type: model
+label: Electrical Account Scorecard
+description: >-
+  Customer account health scorecard for an electrical-equipment manufacturer.
+  Four facts -- shipments, quotes, quality incidents, and month-end backlog
+  snapshots -- graded across delivery, quality, commercial, and responsiveness
+  axes and rolled into a composite 0-100 scorecard score and letter grade.
+  All four facts join the same conformed Date Dimension on their primary event
+  date, so cross-fact ratios such as defect PPM (defect units over shipped
+  quantity) hold at every grain. Role-play is used only for the additional date
+  columns within a single fact (promised and order dates on shipments, decision
+  date on quotes).
+visible: true
+
+relationships:
+
+  - unique_name: FACT_SHIPMENT_LINE_Date_Dimension
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - SHIP_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+
+  - unique_name: FACT_SHIPMENT_LINE_Date_Dimension_Promised
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - PROMISED_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+    role_play: "Promised {0}"
+
+  - unique_name: FACT_SHIPMENT_LINE_Date_Dimension_Order
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - ORDER_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+    role_play: "Order {0}"
+
+  - unique_name: FACT_SHIPMENT_LINE_Account_Dimension
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - ACCOUNT_KEY
+    to:
+      dimension: Account Dimension
+      level: Account Name
+
+  - unique_name: FACT_SHIPMENT_LINE_Product_Line_Dimension
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - PRODUCT_LINE_KEY
+    to:
+      dimension: Product Line Dimension
+      level: Product Line Name
+
+  - unique_name: FACT_SHIPMENT_LINE_Plant_Dimension
+    from:
+      dataset: FACT_SHIPMENT_LINE
+      join_columns:
+        - PLANT_KEY
+    to:
+      dimension: Plant Dimension
+      level: Plant Name
+
+  - unique_name: FACT_QUOTE_LINE_Date_Dimension
+    from:
+      dataset: FACT_QUOTE_LINE
+      join_columns:
+        - QUOTE_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+
+  - unique_name: FACT_QUOTE_LINE_Date_Dimension_Decision
+    from:
+      dataset: FACT_QUOTE_LINE
+      join_columns:
+        - DECISION_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+    role_play: "Decision {0}"
+
+  - unique_name: FACT_QUOTE_LINE_Account_Dimension
+    from:
+      dataset: FACT_QUOTE_LINE
+      join_columns:
+        - ACCOUNT_KEY
+    to:
+      dimension: Account Dimension
+      level: Account Name
+
+  - unique_name: FACT_QUOTE_LINE_Product_Line_Dimension
+    from:
+      dataset: FACT_QUOTE_LINE
+      join_columns:
+        - PRODUCT_LINE_KEY
+    to:
+      dimension: Product Line Dimension
+      level: Product Line Name
+
+  - unique_name: FACT_QUALITY_INCIDENT_Date_Dimension
+    from:
+      dataset: FACT_QUALITY_INCIDENT
+      join_columns:
+        - INCIDENT_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+
+  - unique_name: FACT_QUALITY_INCIDENT_Account_Dimension
+    from:
+      dataset: FACT_QUALITY_INCIDENT
+      join_columns:
+        - ACCOUNT_KEY
+    to:
+      dimension: Account Dimension
+      level: Account Name
+
+  - unique_name: FACT_QUALITY_INCIDENT_Product_Line_Dimension
+    from:
+      dataset: FACT_QUALITY_INCIDENT
+      join_columns:
+        - PRODUCT_LINE_KEY
+    to:
+      dimension: Product Line Dimension
+      level: Product Line Name
+
+  - unique_name: FACT_QUALITY_INCIDENT_Plant_Dimension
+    from:
+      dataset: FACT_QUALITY_INCIDENT
+      join_columns:
+        - PLANT_KEY
+    to:
+      dimension: Plant Dimension
+      level: Plant Name
+
+  - unique_name: FACT_QUALITY_INCIDENT_Quality_Reason_Dimension
+    from:
+      dataset: FACT_QUALITY_INCIDENT
+      join_columns:
+        - QUALITY_REASON_KEY
+    to:
+      dimension: Quality Reason Dimension
+      level: Quality Reason Name
+
+  - unique_name: FACT_BACKLOG_SNAPSHOT_Date_Dimension
+    from:
+      dataset: FACT_BACKLOG_SNAPSHOT
+      join_columns:
+        - SNAPSHOT_DATE_KEY
+    to:
+      dimension: Date Dimension
+      level: Day
+
+  - unique_name: FACT_BACKLOG_SNAPSHOT_Account_Dimension
+    from:
+      dataset: FACT_BACKLOG_SNAPSHOT
+      join_columns:
+        - ACCOUNT_KEY
+    to:
+      dimension: Account Dimension
+      level: Account Name
+
+  - unique_name: FACT_BACKLOG_SNAPSHOT_Product_Line_Dimension
+    from:
+      dataset: FACT_BACKLOG_SNAPSHOT
+      join_columns:
+        - PRODUCT_LINE_KEY
+    to:
+      dimension: Product Line Dimension
+      level: Product Line Name
+
+  - unique_name: FACT_BACKLOG_SNAPSHOT_Plant_Dimension
+    from:
+      dataset: FACT_BACKLOG_SNAPSHOT
+      join_columns:
+        - PLANT_KEY
+    to:
+      dimension: Plant Dimension
+      level: Plant Name
+
+metrics:
+
+  # ---- Scorecard
+
+  - unique_name: Commercial Score
+    folder: Scorecard
+
+  - unique_name: Customer Scorecard Grade
+    folder: Scorecard
+
+  - unique_name: Customer Scorecard Score
+    folder: Scorecard
+
+  - unique_name: Delivery Score
+    folder: Scorecard
+
+  - unique_name: Quality Score
+    folder: Scorecard
+
+  - unique_name: Responsiveness Score
+    folder: Scorecard
+
+  # ---- Delivery
+
+  - unique_name: Avg Days Late When Late
+    folder: Delivery
+
+  - unique_name: Late Days Total
+    folder: Delivery
+
+  - unique_name: Late Delivery Pct
+    folder: Delivery
+
+  - unique_name: Late Lines
+    folder: Delivery
+
+  - unique_name: On Time Delivery Pct
+    folder: Delivery
+
+  - unique_name: On Time Delivery Pct Prior Year
+    folder: Delivery
+
+  - unique_name: On Time Delivery Pct YoY Change
+    folder: Delivery
+
+  - unique_name: On Time Lines
+    folder: Delivery
+
+  - unique_name: Shipped Lines
+    folder: Delivery
+
+  - unique_name: Shipped Quantity
+    folder: Delivery
+
+  # ---- Quality
+
+  - unique_name: Avg Days To Disposition
+    folder: Quality
+
+  - unique_name: Defect PPM
+    folder: Quality
+
+  - unique_name: Defect PPM Prior Year
+    folder: Quality
+
+  - unique_name: Defect Units
+    folder: Quality
+
+  - unique_name: Field Failure Rate
+    folder: Quality
+
+  - unique_name: Field Failures
+    folder: Quality
+
+  - unique_name: Quality Incidents
+    folder: Quality
+
+  - unique_name: Warranty Cost
+    folder: Quality
+
+  - unique_name: Warranty Cost Pct of Revenue
+    folder: Quality
+
+  # ---- Commercial
+
+  - unique_name: Avg Competitor Price Index
+    folder: Commercial
+
+  - unique_name: Avg Days To Decision
+    folder: Commercial
+
+  - unique_name: Quoted Amount
+    folder: Commercial
+
+  - unique_name: Quoted Lines
+    folder: Commercial
+
+  - unique_name: Value Win Rate
+    folder: Commercial
+
+  - unique_name: Win Rate
+    folder: Commercial
+
+  - unique_name: Win Rate Prior Year
+    folder: Commercial
+
+  - unique_name: Win Rate YoY Change
+    folder: Commercial
+
+  - unique_name: Won Amount
+    folder: Commercial
+
+  - unique_name: Won Lines
+    folder: Commercial
+
+  # ---- Responsiveness
+
+  - unique_name: Backlog 0 to 30 Days
+    folder: Responsiveness
+
+  - unique_name: Backlog 31 to 60 Days
+    folder: Responsiveness
+
+  - unique_name: Backlog 61 to 90 Days
+    folder: Responsiveness
+
+  - unique_name: Backlog Months of Revenue
+    folder: Responsiveness
+
+  - unique_name: Backlog Over 90 Days
+    folder: Responsiveness
+
+  - unique_name: Backlog Over 90 Pct
+    folder: Responsiveness
+
+  - unique_name: Oldest Order Age Days
+    folder: Responsiveness
+
+  - unique_name: Open Backlog Amount
+    folder: Responsiveness
+
+  - unique_name: Open Backlog Lines
+    folder: Responsiveness
+
+  # ---- Revenue and Margin
+
+  - unique_name: Cost of Goods Shipped
+    folder: Revenue and Margin
+
+  - unique_name: Gross Margin Amount
+    folder: Revenue and Margin
+
+  - unique_name: Gross Margin Pct
+    folder: Revenue and Margin
+
+  - unique_name: Shipped Revenue
+    folder: Revenue and Margin
+
+  - unique_name: Shipped Revenue Prior Year
+    folder: Revenue and Margin
+
+  - unique_name: Shipped Revenue Year to Date
+    folder: Revenue and Margin
+
+  - unique_name: Shipped Revenue YoY Growth Pct
+    folder: Revenue and Margin

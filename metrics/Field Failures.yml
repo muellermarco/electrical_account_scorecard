@@ -1,0 +1,10 @@
+unique_name: Field Failures
+object_type: metric
+label: Field Failures
+description: "Incidents discovered in the field rather than caught in-plant. Field failures are what the customer actually experiences."
+calculation_method: sum
+format: "#,##0"
+folder: Quality
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUALITY_INCIDENT
+column: FIELD_FAILURE_COUNT

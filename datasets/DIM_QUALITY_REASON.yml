@@ -1,0 +1,21 @@
+
+unique_name: DIM_QUALITY_REASON
+object_type: dataset
+label: DIM_QUALITY_REASON
+description: "Quality reason codes grouped by category (Component Defect, Workmanship, Documentation, Shipping Damage, Design). IS_SUPPLIER_ATTRIBUTABLE separates defects caused by purchased components from those caused in-house."
+connection_id: Connection - Electrical Account Scorecard
+table: DIM_QUALITY_REASON
+
+columns:
+  - name: QUALITY_REASON_KEY
+    data_type: long
+  - name: QUALITY_REASON_CODE
+    data_type: string
+  - name: QUALITY_REASON_NAME
+    data_type: string
+  - name: QUALITY_REASON_CATEGORY
+    data_type: string
+  - name: IS_SUPPLIER_ATTRIBUTABLE
+    data_type: boolean
+  - name: SEVERITY_WEIGHT
+    data_type: double

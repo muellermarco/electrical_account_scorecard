@@ -1,0 +1,9 @@
+unique_name: On Time Delivery Pct YoY Change
+object_type: metric_calc
+label: On Time Delivery Pct YoY Change
+description: "Year-over-year change in on-time delivery, in percentage points. Negative means delivery performance is deteriorating."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[On Time Delivery Pct Prior Year]) THEN NULL
+  ELSE ([Measures].[On Time Delivery Pct] - [Measures].[On Time Delivery Pct Prior Year]) END
+format: "percent"
+folder: Delivery

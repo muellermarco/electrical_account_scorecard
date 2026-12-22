@@ -1,0 +1,15 @@
+unique_name: Quality Score
+object_type: metric_calc
+label: Quality Score
+description: "Quality axis of the customer scorecard, 0-100. Banded from defect PPM: under 250 scores 100, under 500 scores 85, under 1000 scores 70, under 2000 scores 50, above that 25."
+expression: |-
+  CASE
+  WHEN ISEMPTY([Measures].[Defect PPM]) THEN NULL
+  WHEN [Measures].[Defect PPM] < 250 THEN 100
+  WHEN [Measures].[Defect PPM] < 500 THEN 85
+  WHEN [Measures].[Defect PPM] < 1000 THEN 70
+  WHEN [Measures].[Defect PPM] < 2000 THEN 50
+  ELSE 25
+  END
+format: "#,##0"
+folder: Scorecard

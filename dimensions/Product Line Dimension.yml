@@ -1,0 +1,75 @@
+unique_name: Product Line Dimension
+object_type: dimension
+label: Product Line Dimension
+description: "Product lines rolled up to product family. Is Configured (engineered-to-order vs commodity) is the attribute that separates where the business competes on capability from where it competes on price."
+type: standard
+
+hierarchies:
+
+  - unique_name: Product Hierarchy
+    label: Product Hierarchy
+    description: "Product Family > Product Line."
+    folder: Product Attributes
+
+    levels:
+
+      - unique_name: Product Family
+
+      - unique_name: Product Line Name
+
+        secondary_attributes:
+
+          - unique_name: Product Line Code
+            label: Product Line Code
+            description: "Short code for the product line (PL-001..PL-024)."
+            dataset: DIM_PRODUCT_LINE
+            folder: Product Attributes
+            name_column: PRODUCT_LINE_CODE
+            key_columns:
+              - PRODUCT_LINE_CODE
+
+          - unique_name: Is Configured
+            label: Is Configured
+            description: "True for engineered-to-order lines, false for commodity/catalog lines. Commodity lines are where competitor price pressure shows up first."
+            dataset: DIM_PRODUCT_LINE
+            folder: Product Attributes
+            name_column: IS_CONFIGURED
+            key_columns:
+              - IS_CONFIGURED
+
+          - unique_name: Lead Time Class
+            label: Lead Time Class
+            description: "Short, Standard, or Extended standard lead time. Extended-lead-time lines carry structurally lower on-time delivery."
+            dataset: DIM_PRODUCT_LINE
+            folder: Product Attributes
+            name_column: LEAD_TIME_CLASS
+            key_columns:
+              - LEAD_TIME_CLASS
+
+          - unique_name: Price Band
+            label: Price Band
+            description: "Low, Medium, or High unit-price band."
+            dataset: DIM_PRODUCT_LINE
+            folder: Product Attributes
+            name_column: PRICE_BAND
+            key_columns:
+              - PRICE_BAND
+
+level_attributes:
+
+  - unique_name: Product Family
+    label: Product Family
+    description: "Product family rollup: Power Distribution, Circuit Protection, Power Quality, Power Reliability, Busway, Wiring Devices."
+    dataset: DIM_PRODUCT_LINE
+    name_column: PRODUCT_FAMILY
+    key_columns:
+      - PRODUCT_FAMILY
+
+  - unique_name: Product Line Name
+    label: Product Line Name
+    description: "The product line (e.g. Low Voltage Switchgear). Leaf of the product hierarchy."
+    dataset: DIM_PRODUCT_LINE
+    is_unique_key: true
+    name_column: PRODUCT_LINE_NAME
+    key_columns:
+      - PRODUCT_LINE_KEY

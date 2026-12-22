@@ -1,0 +1,8 @@
+unique_name: Field Failure Rate
+object_type: metric_calc
+label: Field Failure Rate
+description: "Share of quality incidents that were discovered in the field rather than caught in the plant."
+expression: |-
+  DIVIDE([Measures].[Field Failures], [Measures].[Quality Incidents])
+format: "percent"
+folder: Quality

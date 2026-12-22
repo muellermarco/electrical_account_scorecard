@@ -1,0 +1,10 @@
+unique_name: Avg Days To Disposition
+object_type: metric
+label: Avg Days To Disposition
+description: "Average days to disposition a quality incident."
+calculation_method: average
+format: "#,##0.0"
+folder: Quality
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUALITY_INCIDENT
+column: DAYS_TO_DISPOSITION

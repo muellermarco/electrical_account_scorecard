@@ -1,0 +1,10 @@
+unique_name: Cost of Goods Shipped
+object_type: metric
+label: Cost of Goods Shipped
+description: "Cost of goods for shipped lines in USD."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: COST_AMOUNT

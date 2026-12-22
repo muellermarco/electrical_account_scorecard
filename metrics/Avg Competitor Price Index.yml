@@ -1,0 +1,10 @@
+unique_name: Avg Competitor Price Index
+object_type: metric
+label: Avg Competitor Price Index
+description: "Average competitor price relative to our quoted price (1.0 = parity). Below 1.0 means competitors are undercutting us."
+calculation_method: average
+format: "#,##0.000"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: COMPETITOR_PRICE_INDEX

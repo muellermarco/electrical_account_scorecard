@@ -1,0 +1,8 @@
+unique_name: Defect PPM
+object_type: metric_calc
+label: Defect PPM
+description: "Defective units per million units shipped. Numerator is on the quality fact and denominator on the shipment fact; both share the conformed Date Dimension so the ratio holds at every grain."
+expression: |-
+  DIVIDE([Measures].[Defect Units], [Measures].[Shipped Quantity]) * 1000000
+format: "#,##0.0"
+folder: Quality

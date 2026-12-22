@@ -1,0 +1,38 @@
+
+unique_name: FACT_QUOTE_LINE
+object_type: dataset
+label: FACT_QUOTE_LINE
+description: "Quoted lines (transaction grain) with won/lost outcome and a competitor price index. Quote date is the conformed event date; decision date is role-played so time-to-decision is expressible."
+connection_id: Connection - Electrical Account Scorecard
+table: FACT_QUOTE_LINE
+
+columns:
+  - name: QUOTE_LINE_ID
+    data_type: long
+  - name: QUOTE_DATE_KEY
+    data_type: long
+  - name: DECISION_DATE_KEY
+    data_type: long
+  - name: ACCOUNT_KEY
+    data_type: long
+  - name: PRODUCT_LINE_KEY
+    data_type: long
+  - name: QUOTE_NUMBER
+    data_type: string
+  - name: QUOTED_QUANTITY
+    data_type: long
+  - name: QUOTED_AMOUNT
+    data_type: decimal
+  - name: WON_AMOUNT
+    data_type: decimal
+  - name: COMPETITOR_PRICE_INDEX
+    data_type: double
+  - name: DAYS_TO_DECISION
+    data_type: long
+  - name: IS_WON
+    data_type: boolean
+  - name: QUOTE_LINE_COUNT
+    data_type: long
+  - name: WON_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN IS_WON THEN 1 ELSE 0 END"

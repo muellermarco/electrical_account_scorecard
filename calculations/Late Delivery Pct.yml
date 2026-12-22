@@ -1,0 +1,8 @@
+unique_name: Late Delivery Pct
+object_type: metric_calc
+label: Late Delivery Pct
+description: "Share of shipped lines that missed the promised window. The complement of On Time Delivery Pct."
+expression: |-
+  DIVIDE([Measures].[Late Lines], [Measures].[Shipped Lines])
+format: "percent"
+folder: Delivery

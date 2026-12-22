@@ -1,0 +1,14 @@
+unique_name: Backlog 31 to 60 Days
+object_type: metric
+label: Backlog 31 to 60 Days
+description: "Backlog aged 31-60 days as of the snapshot date. Semi-additive."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Responsiveness
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - FACT_BACKLOG_SNAPSHOT_Date_Dimension
+dataset: FACT_BACKLOG_SNAPSHOT
+column: BACKLOG_AMOUNT_31_60

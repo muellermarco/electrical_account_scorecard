@@ -1,0 +1,10 @@
+unique_name: Warranty Cost
+object_type: metric
+label: Warranty Cost
+description: "Warranty and rework cost in USD attributable to quality incidents."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Quality
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUALITY_INCIDENT
+column: WARRANTY_COST_AMOUNT

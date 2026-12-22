@@ -1,0 +1,9 @@
+unique_name: Win Rate Prior Year
+object_type: metric_calc
+label: Win Rate Prior Year
+description: "Win rate for the same period one year earlier."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Win Rate]) THEN NULL
+  ELSE (ParallelPeriod([Date Dimension].[Date Hierarchy].[Year], 1, [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[Win Rate]) END
+format: "percent"
+folder: Commercial

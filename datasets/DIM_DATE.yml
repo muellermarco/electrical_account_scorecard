@@ -1,0 +1,44 @@
+
+unique_name: DIM_DATE
+object_type: dataset
+label: DIM_DATE
+description: "Calendar date dimension, one row per day across the 36-month window. Carries calendar and fiscal attributes plus the PRIOR_YEAR_NUM calculated column used by parallel_periods for year-over-year navigation."
+connection_id: Connection - Electrical Account Scorecard
+table: DIM_DATE
+
+columns:
+  - name: DATE_KEY
+    data_type: long
+  - name: FULL_DATE
+    data_type: date
+  - name: CALENDAR_YEAR
+    data_type: long
+  - name: CALENDAR_QUARTER
+    data_type: string
+  - name: CALENDAR_QUARTER_KEY
+    data_type: long
+  - name: CALENDAR_MONTH
+    data_type: long
+  - name: CALENDAR_MONTH_KEY
+    data_type: long
+  - name: MONTH_NAME
+    data_type: string
+  - name: MONTH_SHORT_NAME
+    data_type: string
+  - name: DAY_OF_MONTH
+    data_type: long
+  - name: DAY_OF_WEEK
+    data_type: long
+  - name: DAY_NAME
+    data_type: string
+  - name: IS_WEEKDAY
+    data_type: boolean
+  - name: IS_MONTH_END
+    data_type: boolean
+  - name: FISCAL_YEAR
+    data_type: long
+  - name: FISCAL_QUARTER
+    data_type: string
+  - name: PRIOR_YEAR_NUM
+    data_type: long
+    sql: "CALENDAR_YEAR - 1"

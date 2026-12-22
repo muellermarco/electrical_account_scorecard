@@ -1,0 +1,14 @@
+unique_name: Backlog Over 90 Days
+object_type: metric
+label: Backlog Over 90 Days
+description: "Backlog aged more than 90 days as of the snapshot date. The aging bucket that drives customer escalations. Semi-additive."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Responsiveness
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - FACT_BACKLOG_SNAPSHOT_Date_Dimension
+dataset: FACT_BACKLOG_SNAPSHOT
+column: BACKLOG_AMOUNT_OVER_90

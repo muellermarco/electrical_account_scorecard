@@ -1,0 +1,10 @@
+unique_name: Won Lines
+object_type: metric
+label: Won Lines
+description: "Quoted lines that converted to an order. The numerator for win rate."
+calculation_method: sum
+format: "#,##0"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: WON_LINE_COUNT

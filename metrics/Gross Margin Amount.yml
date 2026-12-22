@@ -1,0 +1,10 @@
+unique_name: Gross Margin Amount
+object_type: metric
+label: Gross Margin Amount
+description: "Gross margin in USD (shipped revenue less cost of goods)."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: GROSS_MARGIN_AMOUNT

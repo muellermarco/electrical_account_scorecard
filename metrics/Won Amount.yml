@@ -1,0 +1,10 @@
+unique_name: Won Amount
+object_type: metric
+label: Won Amount
+description: "Quoted value that converted to an order, in USD."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: WON_AMOUNT

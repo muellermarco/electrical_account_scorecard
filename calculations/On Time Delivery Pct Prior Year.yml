@@ -1,0 +1,9 @@
+unique_name: On Time Delivery Pct Prior Year
+object_type: metric_calc
+label: On Time Delivery Pct Prior Year
+description: "On-time delivery for the same period one year earlier, for year-over-year scorecard comparison."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[On Time Delivery Pct]) THEN NULL
+  ELSE (ParallelPeriod([Date Dimension].[Date Hierarchy].[Year], 1, [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[On Time Delivery Pct]) END
+format: "percent"
+folder: Delivery

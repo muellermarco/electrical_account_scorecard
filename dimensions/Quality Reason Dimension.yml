@@ -1,0 +1,57 @@
+unique_name: Quality Reason Dimension
+object_type: dimension
+label: Quality Reason Dimension
+description: "Why a quality incident happened. Is Supplier Attributable separates purchased-component defects from in-house causes -- the distinction that turns a quality spike into an actionable supplier conversation."
+type: standard
+
+hierarchies:
+
+  - unique_name: Quality Reason Hierarchy
+    label: Quality Reason Hierarchy
+    description: "Reason Category > Reason."
+    folder: Quality Attributes
+
+    levels:
+
+      - unique_name: Quality Reason Category
+
+      - unique_name: Quality Reason Name
+
+        secondary_attributes:
+
+          - unique_name: Quality Reason Code
+            label: Quality Reason Code
+            description: "Short reason code (QR-01..QR-12)."
+            dataset: DIM_QUALITY_REASON
+            folder: Quality Attributes
+            name_column: QUALITY_REASON_CODE
+            key_columns:
+              - QUALITY_REASON_CODE
+
+          - unique_name: Is Supplier Attributable
+            label: Is Supplier Attributable
+            description: "True when the defect traces to a purchased component rather than in-house workmanship or design."
+            dataset: DIM_QUALITY_REASON
+            folder: Quality Attributes
+            name_column: IS_SUPPLIER_ATTRIBUTABLE
+            key_columns:
+              - IS_SUPPLIER_ATTRIBUTABLE
+
+level_attributes:
+
+  - unique_name: Quality Reason Category
+    label: Quality Reason Category
+    description: "Category of defect cause: Component Defect, Workmanship, Documentation, Shipping Damage, Design."
+    dataset: DIM_QUALITY_REASON
+    name_column: QUALITY_REASON_CATEGORY
+    key_columns:
+      - QUALITY_REASON_CATEGORY
+
+  - unique_name: Quality Reason Name
+    label: Quality Reason Name
+    description: "The specific reason code description. Leaf of the quality reason hierarchy."
+    dataset: DIM_QUALITY_REASON
+    is_unique_key: true
+    name_column: QUALITY_REASON_NAME
+    key_columns:
+      - QUALITY_REASON_KEY

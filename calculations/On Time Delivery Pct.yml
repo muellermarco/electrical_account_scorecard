@@ -1,0 +1,8 @@
+unique_name: On Time Delivery Pct
+object_type: metric_calc
+label: On Time Delivery Pct
+description: "Share of shipped lines delivered within the promised window. The headline delivery measure on the customer scorecard; target is 95%."
+expression: |-
+  DIVIDE([Measures].[On Time Lines], [Measures].[Shipped Lines])
+format: "percent"
+folder: Delivery

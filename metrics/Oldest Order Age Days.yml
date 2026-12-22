@@ -1,0 +1,14 @@
+unique_name: Oldest Order Age Days
+object_type: metric
+label: Oldest Order Age Days
+description: "Age in days of the oldest open order as of the snapshot date. Semi-additive and NOT summable across entities, so it aggregates with maximum -- the worst case in the selection."
+calculation_method: maximum
+format: "#,##0"
+folder: Responsiveness
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - FACT_BACKLOG_SNAPSHOT_Date_Dimension
+dataset: FACT_BACKLOG_SNAPSHOT
+column: OLDEST_ORDER_AGE_DAYS

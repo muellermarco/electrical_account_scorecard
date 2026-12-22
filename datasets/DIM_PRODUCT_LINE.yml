@@ -1,0 +1,27 @@
+
+unique_name: DIM_PRODUCT_LINE
+object_type: dataset
+label: DIM_PRODUCT_LINE
+description: "Product lines grouped into families (Power Distribution, Circuit Protection, Power Quality, Power Reliability, Busway, Wiring Devices). IS_CONFIGURED separates engineered-to-order from commodity lines, which is the axis the win-rate erosion story runs on."
+connection_id: Connection - Electrical Account Scorecard
+table: DIM_PRODUCT_LINE
+
+columns:
+  - name: PRODUCT_LINE_KEY
+    data_type: long
+  - name: PRODUCT_LINE_CODE
+    data_type: string
+  - name: PRODUCT_LINE_NAME
+    data_type: string
+  - name: PRODUCT_FAMILY
+    data_type: string
+  - name: IS_CONFIGURED
+    data_type: boolean
+  - name: LEAD_TIME_CLASS
+    data_type: string
+  - name: PRICE_BAND
+    data_type: string
+  - name: AVG_UNIT_PRICE
+    data_type: double
+  - name: STANDARD_LEAD_TIME_DAYS
+    data_type: long

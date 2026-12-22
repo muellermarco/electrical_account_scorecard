@@ -1,0 +1,9 @@
+unique_name: Shipped Revenue Prior Year
+object_type: metric_calc
+label: Shipped Revenue Prior Year
+description: "Shipped revenue for the same period one year earlier."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Shipped Revenue]) THEN NULL
+  ELSE (ParallelPeriod([Date Dimension].[Date Hierarchy].[Year], 1, [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[Shipped Revenue]) END
+format: "$#,##0.00"
+folder: Commercial

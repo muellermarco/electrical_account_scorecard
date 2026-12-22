@@ -1,0 +1,19 @@
+
+unique_name: DIM_SALES_REGION
+object_type: dataset
+label: DIM_SALES_REGION
+description: "Conformed sales geography lookup: sales region, its sub-region rollup, and country. Snowflaked into the Account Dimension to supply the Country > Sub Region > Sales Region rollup."
+connection_id: Connection - Electrical Account Scorecard
+table: DIM_SALES_REGION
+
+columns:
+  - name: SALES_REGION_KEY
+    data_type: long
+  - name: SALES_REGION_CODE
+    data_type: string
+  - name: SALES_REGION_NAME
+    data_type: string
+  - name: SUB_REGION
+    data_type: string
+  - name: COUNTRY
+    data_type: string

@@ -1,0 +1,33 @@
+
+unique_name: FACT_BACKLOG_SNAPSHOT
+object_type: dataset
+label: FACT_BACKLOG_SNAPSHOT
+description: "Month-end backlog snapshot at account x product line x plant grain. Every balance here is SEMI-ADDITIVE: read as of a snapshot date, never summed across snapshots. Every cell emits a row at every snapshot through window end, so the latest snapshot always holds the full backlog."
+connection_id: Connection - Electrical Account Scorecard
+table: FACT_BACKLOG_SNAPSHOT
+
+columns:
+  - name: BACKLOG_SNAPSHOT_ID
+    data_type: long
+  - name: SNAPSHOT_DATE_KEY
+    data_type: long
+  - name: ACCOUNT_KEY
+    data_type: long
+  - name: PRODUCT_LINE_KEY
+    data_type: long
+  - name: PLANT_KEY
+    data_type: long
+  - name: OPEN_ORDER_AMOUNT
+    data_type: decimal
+  - name: BACKLOG_AMOUNT_0_30
+    data_type: decimal
+  - name: BACKLOG_AMOUNT_31_60
+    data_type: decimal
+  - name: BACKLOG_AMOUNT_61_90
+    data_type: decimal
+  - name: BACKLOG_AMOUNT_OVER_90
+    data_type: decimal
+  - name: OPEN_ORDER_LINES
+    data_type: long
+  - name: OLDEST_ORDER_AGE_DAYS
+    data_type: long

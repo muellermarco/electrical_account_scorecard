@@ -1,0 +1,15 @@
+unique_name: Responsiveness Score
+object_type: metric_calc
+label: Responsiveness Score
+description: "Responsiveness axis of the customer scorecard, 0-100. Banded from the share of backlog aged over 90 days: under 5% scores 100, under 10% scores 85, under 15% scores 70, under 25% scores 50, above that 25."
+expression: |-
+  CASE
+  WHEN ISEMPTY([Measures].[Backlog Over 90 Pct]) THEN NULL
+  WHEN [Measures].[Backlog Over 90 Pct] < 0.05 THEN 100
+  WHEN [Measures].[Backlog Over 90 Pct] < 0.10 THEN 85
+  WHEN [Measures].[Backlog Over 90 Pct] < 0.15 THEN 70
+  WHEN [Measures].[Backlog Over 90 Pct] < 0.25 THEN 50
+  ELSE 25
+  END
+format: "#,##0"
+folder: Scorecard

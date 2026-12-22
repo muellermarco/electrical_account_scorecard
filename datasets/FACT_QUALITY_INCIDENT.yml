@@ -1,0 +1,34 @@
+
+unique_name: FACT_QUALITY_INCIDENT
+object_type: dataset
+label: FACT_QUALITY_INCIDENT
+description: "Quality incidents (transaction grain) with defect units and warranty cost, attributed to a reason code and the plant that built the product. Defect units are the PPM numerator; the denominator is shipped quantity on FACT_SHIPMENT_LINE, which is why both facts share the conformed Date Dimension."
+connection_id: Connection - Electrical Account Scorecard
+table: FACT_QUALITY_INCIDENT
+
+columns:
+  - name: QUALITY_INCIDENT_ID
+    data_type: long
+  - name: INCIDENT_DATE_KEY
+    data_type: long
+  - name: ACCOUNT_KEY
+    data_type: long
+  - name: PRODUCT_LINE_KEY
+    data_type: long
+  - name: PLANT_KEY
+    data_type: long
+  - name: QUALITY_REASON_KEY
+    data_type: long
+  - name: DEFECT_UNITS
+    data_type: long
+  - name: WARRANTY_COST_AMOUNT
+    data_type: decimal
+  - name: IS_FIELD_FAILURE
+    data_type: boolean
+  - name: DAYS_TO_DISPOSITION
+    data_type: long
+  - name: INCIDENT_COUNT
+    data_type: long
+  - name: FIELD_FAILURE_COUNT
+    data_type: long
+    sql: "CASE WHEN IS_FIELD_FAILURE THEN 1 ELSE 0 END"

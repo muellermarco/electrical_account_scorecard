@@ -1,0 +1,14 @@
+unique_name: Open Backlog Lines
+object_type: metric
+label: Open Backlog Lines
+description: "Open order lines as of the snapshot date. Semi-additive."
+calculation_method: sum
+format: "#,##0"
+folder: Responsiveness
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - FACT_BACKLOG_SNAPSHOT_Date_Dimension
+dataset: FACT_BACKLOG_SNAPSHOT
+column: OPEN_ORDER_LINES

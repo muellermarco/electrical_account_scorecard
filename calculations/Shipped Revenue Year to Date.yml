@@ -1,0 +1,9 @@
+unique_name: Shipped Revenue Year to Date
+object_type: metric_calc
+label: Shipped Revenue Year to Date
+description: "Shipped revenue accumulated from the start of the calendar year through the current member."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Shipped Revenue]) THEN NULL
+  ELSE Aggregate(PeriodsToDate([Date Dimension].[Date Hierarchy].[Year], [Date Dimension].[Date Hierarchy].CurrentMember), [Measures].[Shipped Revenue]) END
+format: "$#,##0.00"
+folder: Commercial

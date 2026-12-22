@@ -1,0 +1,10 @@
+unique_name: Quoted Amount
+object_type: metric
+label: Quoted Amount
+description: "Total quoted value in USD."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: QUOTED_AMOUNT

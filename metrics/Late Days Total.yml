@@ -1,0 +1,10 @@
+unique_name: Late Days Total
+object_type: metric
+label: Late Days Total
+description: "Total days late summed across late lines. Divide by Late Lines for average lateness given a miss."
+calculation_method: sum
+format: "#,##0"
+folder: Delivery
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: LATE_DAYS_TOTAL

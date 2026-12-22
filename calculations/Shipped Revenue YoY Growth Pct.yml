@@ -1,0 +1,9 @@
+unique_name: Shipped Revenue YoY Growth Pct
+object_type: metric_calc
+label: Shipped Revenue YoY Growth Pct
+description: "Year-over-year shipped revenue growth. Compare complete calendar years (2024 vs 2025) -- 2023 and 2026 are partial in this dataset."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Shipped Revenue Prior Year]) THEN NULL
+  ELSE DIVIDE([Measures].[Shipped Revenue] - [Measures].[Shipped Revenue Prior Year], [Measures].[Shipped Revenue Prior Year]) END
+format: "percent"
+folder: Commercial

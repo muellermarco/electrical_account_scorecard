@@ -1,0 +1,8 @@
+unique_name: Backlog Months of Revenue
+object_type: metric_calc
+label: Backlog Months of Revenue
+description: "Open backlog expressed as months of current shipped revenue. Cross-fact ratio over the conformed date axis; read at a single snapshot."
+expression: |-
+  DIVIDE([Measures].[Open Backlog Amount], [Measures].[Shipped Revenue])
+format: "#,##0.0"
+folder: Responsiveness

@@ -1,0 +1,85 @@
+unique_name: Plant Dimension
+object_type: dimension
+label: Plant Dimension
+description: "Manufacturing plants. The root-cause drill target for the scorecard: an account-level delivery or quality problem almost always resolves to a single plant."
+type: standard
+
+hierarchies:
+
+  - unique_name: Plant Geography
+    label: Plant Geography
+    description: "Plant Country > Plant Sales Region > Plant."
+    folder: Plant Attributes
+
+    levels:
+
+      - unique_name: Plant Country
+
+      - unique_name: Plant Sales Region
+
+      - unique_name: Plant Name
+
+        secondary_attributes:
+
+          - unique_name: Plant Code
+            label: Plant Code
+            description: "Short plant code (PLT-PD-01 style). Often how operations refers to the plant."
+            dataset: DIM_PLANT
+            folder: Plant Attributes
+            name_column: PLANT_CODE
+            key_columns:
+              - PLANT_CODE
+
+          - unique_name: Plant City
+            label: Plant City
+            description: "City the plant is located in."
+            dataset: DIM_PLANT
+            folder: Plant Attributes
+            name_column: PLANT_CITY
+            key_columns:
+              - PLANT_CITY
+
+          - unique_name: Capacity Class
+            label: Capacity Class
+            description: "Relative plant size: Small, Medium, or Large."
+            dataset: DIM_PLANT
+            folder: Plant Attributes
+            name_column: CAPACITY_CLASS
+            key_columns:
+              - CAPACITY_CLASS
+
+          - unique_name: Primary Product Family
+            label: Primary Product Family
+            description: "The product family the plant is principally tooled for."
+            dataset: DIM_PLANT
+            folder: Plant Attributes
+            name_column: PRIMARY_PRODUCT_FAMILY
+            key_columns:
+              - PRIMARY_PRODUCT_FAMILY
+
+level_attributes:
+
+  - unique_name: Plant Country
+    label: Plant Country
+    description: "Country the plant operates in."
+    dataset: DIM_PLANT
+    name_column: COUNTRY
+    key_columns:
+      - COUNTRY
+
+  - unique_name: Plant Sales Region
+    label: Plant Sales Region
+    description: "Sales region the plant sits in."
+    dataset: DIM_PLANT
+    name_column: SALES_REGION_NAME
+    key_columns:
+      - SALES_REGION_NAME
+
+  - unique_name: Plant Name
+    label: Plant Name
+    description: "The manufacturing plant. Leaf of the plant hierarchy."
+    dataset: DIM_PLANT
+    is_unique_key: true
+    name_column: PLANT_NAME
+    key_columns:
+      - PLANT_KEY

@@ -1,0 +1,27 @@
+
+unique_name: DIM_PLANT
+object_type: dataset
+label: DIM_PLANT
+description: "Manufacturing plants that build and ship the product. The drill target for delivery and quality root-cause: an account-level OTD or PPM problem usually resolves to one plant."
+connection_id: Connection - Electrical Account Scorecard
+table: DIM_PLANT
+
+columns:
+  - name: PLANT_KEY
+    data_type: long
+  - name: PLANT_CODE
+    data_type: string
+  - name: PLANT_NAME
+    data_type: string
+  - name: PLANT_CITY
+    data_type: string
+  - name: SALES_REGION_KEY
+    data_type: long
+  - name: SALES_REGION_NAME
+    data_type: string
+  - name: COUNTRY
+    data_type: string
+  - name: CAPACITY_CLASS
+    data_type: string
+  - name: PRIMARY_PRODUCT_FAMILY
+    data_type: string

@@ -1,0 +1,15 @@
+unique_name: Delivery Score
+object_type: metric_calc
+label: Delivery Score
+description: "Delivery axis of the customer scorecard, 0-100. Banded from on-time delivery: 98%+ scores 100, 95%+ scores 85, 92%+ scores 70, 88%+ scores 50, below that 25."
+expression: |-
+  CASE
+  WHEN ISEMPTY([Measures].[On Time Delivery Pct]) THEN NULL
+  WHEN [Measures].[On Time Delivery Pct] >= 0.98 THEN 100
+  WHEN [Measures].[On Time Delivery Pct] >= 0.95 THEN 85
+  WHEN [Measures].[On Time Delivery Pct] >= 0.92 THEN 70
+  WHEN [Measures].[On Time Delivery Pct] >= 0.88 THEN 50
+  ELSE 25
+  END
+format: "#,##0"
+folder: Scorecard

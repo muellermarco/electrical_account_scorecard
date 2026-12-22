@@ -1,0 +1,8 @@
+unique_name: Backlog Over 90 Pct
+object_type: metric_calc
+label: Backlog Over 90 Pct
+description: "Share of open backlog aged more than 90 days, as of the snapshot date. Both operands are semi-additive, so read this at a single snapshot."
+expression: |-
+  DIVIDE([Measures].[Backlog Over 90 Days], [Measures].[Open Backlog Amount])
+format: "percent"
+folder: Responsiveness

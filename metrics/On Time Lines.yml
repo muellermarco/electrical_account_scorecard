@@ -1,0 +1,10 @@
+unique_name: On Time Lines
+object_type: metric
+label: On Time Lines
+description: "Shipped lines that arrived within the promised delivery window. The numerator for on-time delivery."
+calculation_method: sum
+format: "#,##0"
+folder: Delivery
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: ON_TIME_LINE_COUNT

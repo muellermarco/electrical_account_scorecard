@@ -1,0 +1,10 @@
+unique_name: Shipped Revenue
+object_type: metric
+label: Shipped Revenue
+description: "Gross shipped revenue in USD at order-line grain. Excludes returns and credits, which are out of scope for this dataset."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: REVENUE_AMOUNT

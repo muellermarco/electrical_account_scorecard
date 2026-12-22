@@ -1,0 +1,8 @@
+unique_name: Avg Days Late When Late
+object_type: metric_calc
+label: Avg Days Late When Late
+description: "Average days late across late lines only. Separates 'we miss often but barely' from 'we miss rarely but badly' -- two very different customer conversations."
+expression: |-
+  DIVIDE([Measures].[Late Days Total], [Measures].[Late Lines])
+format: "#,##0.0"
+folder: Delivery

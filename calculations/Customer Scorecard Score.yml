@@ -1,0 +1,14 @@
+unique_name: Customer Scorecard Score
+object_type: metric_calc
+label: Customer Scorecard Score
+description: "Composite customer scorecard score, 0-100. Weighted 40% delivery, 30% quality, 20% commercial, 10% responsiveness -- delivery and quality dominate because they are what the customer feels directly."
+expression: |-
+  CASE WHEN ISEMPTY([Measures].[Delivery Score]) THEN NULL
+  ELSE
+    0.40 * [Measures].[Delivery Score]
+  + 0.30 * [Measures].[Quality Score]
+  + 0.20 * [Measures].[Commercial Score]
+  + 0.10 * [Measures].[Responsiveness Score]
+  END
+format: "#,##0.0"
+folder: Scorecard

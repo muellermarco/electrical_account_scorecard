@@ -1,0 +1,10 @@
+unique_name: Late Lines
+object_type: metric
+label: Late Lines
+description: "Shipped lines that missed the promised delivery window."
+calculation_method: sum
+format: "#,##0"
+folder: Delivery
+unrelated_dimensions_handling: repeat
+dataset: FACT_SHIPMENT_LINE
+column: LATE_LINE_COUNT

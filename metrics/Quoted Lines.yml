@@ -1,0 +1,10 @@
+unique_name: Quoted Lines
+object_type: metric
+label: Quoted Lines
+description: "Count of quoted lines. The denominator for win rate."
+calculation_method: sum
+format: "#,##0"
+folder: Commercial
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUOTE_LINE
+column: QUOTE_LINE_COUNT

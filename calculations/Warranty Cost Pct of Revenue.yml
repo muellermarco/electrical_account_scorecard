@@ -1,0 +1,8 @@
+unique_name: Warranty Cost Pct of Revenue
+object_type: metric_calc
+label: Warranty Cost Pct of Revenue
+description: "Warranty and rework cost as a share of shipped revenue. Cross-fact ratio over the conformed date axis."
+expression: |-
+  DIVIDE([Measures].[Warranty Cost], [Measures].[Shipped Revenue])
+format: "percent"
+folder: Quality

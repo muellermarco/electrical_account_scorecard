@@ -1,0 +1,8 @@
+unique_name: Win Rate
+object_type: metric_calc
+label: Win Rate
+description: "Quote-to-order win rate by line count. The headline commercial measure on the scorecard."
+expression: |-
+  DIVIDE([Measures].[Won Lines], [Measures].[Quoted Lines])
+format: "percent"
+folder: Commercial

@@ -1,0 +1,10 @@
+unique_name: Defect Units
+object_type: metric
+label: Defect Units
+description: "Defective units recorded against shipped product. The numerator for defect PPM."
+calculation_method: sum
+format: "#,##0"
+folder: Quality
+unrelated_dimensions_handling: repeat
+dataset: FACT_QUALITY_INCIDENT
+column: DEFECT_UNITS

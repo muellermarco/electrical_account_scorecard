@@ -1,0 +1,8 @@
+unique_name: Value Win Rate
+object_type: metric_calc
+label: Value Win Rate
+description: "Quote-to-order win rate weighted by value. Diverges from Win Rate when we win many small quotes but lose the large ones."
+expression: |-
+  DIVIDE([Measures].[Won Amount], [Measures].[Quoted Amount])
+format: "percent"
+folder: Commercial

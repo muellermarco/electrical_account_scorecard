@@ -1,0 +1,128 @@
+unique_name: Account Dimension
+object_type: dimension
+label: Account Dimension
+description: "The customer accounts the scorecard grades. Two rollups: a geography path (Country > Sub Region > Sales Region > Account) snowflaked onto the conformed sales-region table, and a commercial path (Segment > Tier > Account)."
+type: standard
+
+hierarchies:
+
+  - unique_name: Account Geography
+    label: Account Geography
+    description: "Where the account is managed: Country > Sub Region > Sales Region > Account."
+    folder: Account Attributes
+
+    levels:
+
+      - unique_name: Country
+
+      - unique_name: Sub Region
+
+      - unique_name: Sales Region
+
+        secondary_attributes:
+
+          - unique_name: Sales Region Code
+            label: Sales Region Code
+            description: "Short code for the sales region (REG-01..REG-08)."
+            dataset: DIM_SALES_REGION
+            folder: Account Attributes
+            name_column: SALES_REGION_CODE
+            key_columns:
+              - SALES_REGION_CODE
+
+      - unique_name: Account Name
+
+        secondary_attributes:
+
+          - unique_name: Account ID
+            label: Account ID
+            description: "Business identifier for the account (ACC-00001 style)."
+            dataset: DIM_ACCOUNT
+            folder: Account Attributes
+            name_column: ACCOUNT_ID
+            key_columns:
+              - ACCOUNT_ID
+
+          - unique_name: Is National Agreement
+            label: Is National Agreement
+            description: "True when the account buys under a national agreement rather than transactionally."
+            dataset: DIM_ACCOUNT
+            folder: Account Attributes
+            name_column: IS_NATIONAL_AGREEMENT
+            key_columns:
+              - IS_NATIONAL_AGREEMENT
+
+  - unique_name: Account Segmentation
+    label: Account Segmentation
+    description: "How the account is classified commercially: Segment > Tier > Account. Segment is the axis the win-rate erosion story runs on."
+    folder: Account Attributes
+
+    levels:
+
+      - unique_name: Account Segment
+
+      - unique_name: Account Tier
+
+      - unique_name: Account Name
+
+level_attributes:
+
+  - unique_name: Country
+    label: Country
+    description: "Country the account's sales region belongs to."
+    dataset: DIM_SALES_REGION
+    name_column: COUNTRY
+    key_columns:
+      - COUNTRY
+
+  - unique_name: Sub Region
+    label: Sub Region
+    description: "Sub-region rollup above sales region (e.g. Americas East, Americas West)."
+    dataset: DIM_SALES_REGION
+    name_column: SUB_REGION
+    key_columns:
+      - SUB_REGION
+
+  - unique_name: Sales Region
+    label: Sales Region
+    description: "Sales region that manages the account. Snowflake bridge target from DIM_ACCOUNT.SALES_REGION_KEY."
+    dataset: DIM_SALES_REGION
+    is_unique_key: true
+    name_column: SALES_REGION_NAME
+    key_columns:
+      - SALES_REGION_KEY
+
+  - unique_name: Account Segment
+    label: Account Segment
+    description: "End-market segment: Data Center, Utility, Commercial Construction, Industrial OEM, Healthcare & Institutional, Water & Wastewater."
+    dataset: DIM_ACCOUNT
+    name_column: ACCOUNT_SEGMENT
+    key_columns:
+      - ACCOUNT_SEGMENT
+
+  - unique_name: Account Tier
+    label: Account Tier
+    description: "Commercial tier: Strategic, Key, or Standard."
+    dataset: DIM_ACCOUNT
+    name_column: ACCOUNT_TIER
+    key_columns:
+      - ACCOUNT_TIER
+
+  - unique_name: Account Name
+    label: Account Name
+    description: "The named account the scorecard is produced for. Leaf of both account hierarchies."
+    dataset: DIM_ACCOUNT
+    is_unique_key: true
+    name_column: ACCOUNT_NAME
+    key_columns:
+      - ACCOUNT_KEY
+
+relationships:
+
+  - from:
+      dataset: DIM_ACCOUNT
+      join_columns:
+        - SALES_REGION_KEY
+    to:
+      level: Sales Region
+    type: snowflake

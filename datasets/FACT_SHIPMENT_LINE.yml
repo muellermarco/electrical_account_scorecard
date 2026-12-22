@@ -1,0 +1,48 @@
+
+unique_name: FACT_SHIPMENT_LINE
+object_type: dataset
+label: FACT_SHIPMENT_LINE
+description: "Shipped order lines (transaction grain). Carries revenue, cost, gross margin, shipped quantity, and the on-time flag. Three date FKs -- ship (the conformed event date), promised, and order -- so promise-vs-actual is expressible."
+connection_id: Connection - Electrical Account Scorecard
+table: FACT_SHIPMENT_LINE
+
+columns:
+  - name: SHIPMENT_LINE_ID
+    data_type: long
+  - name: SHIP_DATE_KEY
+    data_type: long
+  - name: PROMISED_DATE_KEY
+    data_type: long
+  - name: ORDER_DATE_KEY
+    data_type: long
+  - name: ACCOUNT_KEY
+    data_type: long
+  - name: PRODUCT_LINE_KEY
+    data_type: long
+  - name: PLANT_KEY
+    data_type: long
+  - name: ORDER_NUMBER
+    data_type: string
+  - name: SHIPPED_QUANTITY
+    data_type: long
+  - name: REVENUE_AMOUNT
+    data_type: decimal
+  - name: COST_AMOUNT
+    data_type: decimal
+  - name: GROSS_MARGIN_AMOUNT
+    data_type: decimal
+  - name: DAYS_LATE
+    data_type: long
+  - name: IS_ON_TIME
+    data_type: boolean
+  - name: SHIPMENT_LINE_COUNT
+    data_type: long
+  - name: ON_TIME_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN IS_ON_TIME THEN 1 ELSE 0 END"
+  - name: LATE_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN IS_ON_TIME THEN 0 ELSE 1 END"
+  - name: LATE_DAYS_TOTAL
+    data_type: long
+    sql: "CASE WHEN IS_ON_TIME THEN 0 ELSE DAYS_LATE END"

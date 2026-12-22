@@ -1,0 +1,12 @@
+
+unique_name: electrical_account_scorecard_catalog
+object_type: catalog
+label: Electrical Account Scorecard
+description: >-
+  Customer account health scorecard for an electrical-equipment manufacturer.
+  Grades named accounts on delivery (on-time delivery), quality (defect PPM and
+  warranty cost), commercial performance (quote-to-order win rate), and
+  responsiveness (open backlog and aging).
+version: 1.7
+aggressive_agg_promotion: false
+build_speculative_aggs: false

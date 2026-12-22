@@ -1,0 +1,14 @@
+unique_name: Customer Scorecard Grade
+object_type: metric_calc
+label: Customer Scorecard Grade
+description: "Letter grade for the composite scorecard score: A at 90+, B at 80+, C at 70+, D at 60+, otherwise F. This is the single value an account review opens with."
+expression: |-
+  CASE
+  WHEN ISEMPTY([Measures].[Customer Scorecard Score]) THEN NULL
+  WHEN [Measures].[Customer Scorecard Score] >= 90 THEN "A"
+  WHEN [Measures].[Customer Scorecard Score] >= 80 THEN "B"
+  WHEN [Measures].[Customer Scorecard Score] >= 70 THEN "C"
+  WHEN [Measures].[Customer Scorecard Score] >= 60 THEN "D"
+  ELSE "F"
+  END
+folder: Scorecard

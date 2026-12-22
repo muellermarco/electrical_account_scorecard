@@ -1,0 +1,14 @@
+unique_name: Open Backlog Amount
+object_type: metric
+label: Open Backlog Amount
+description: "Open order backlog in USD as of the snapshot date. SEMI-ADDITIVE: last non-empty over the snapshot date, never summed across snapshots."
+calculation_method: sum
+format: "$#,##0.00"
+folder: Responsiveness
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - FACT_BACKLOG_SNAPSHOT_Date_Dimension
+dataset: FACT_BACKLOG_SNAPSHOT
+column: OPEN_ORDER_AMOUNT
